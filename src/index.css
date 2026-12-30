@@ -639,70 +639,7 @@ a {
   max-width: 58ch;
 }
 
-/* Small brown cat mascot */
-.cat-mascot {
-  flex-shrink: 0;
-  padding-bottom: 4px;
-}
 
-.cat-svg {
-  display: block;
-  overflow: visible;
-  animation: cat-breathe 4.5s ease-in-out infinite;
-}
-
-.cat-tail {
-  transform-origin: 46px 38px;
-  animation: cat-tail-wag 3.2s ease-in-out infinite;
-}
-
-.cat-eyes {
-  transform-origin: 23.5px 22px;
-  animation: cat-blink 6s ease-in-out infinite;
-}
-
-@keyframes cat-breathe {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2px);
-  }
-}
-
-@keyframes cat-tail-wag {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  40% {
-    transform: rotate(9deg);
-  }
-  70% {
-    transform: rotate(-5deg);
-  }
-}
-
-@keyframes cat-blink {
-  0%,
-  46%,
-  50%,
-  100% {
-    transform: scaleY(1);
-  }
-  48% {
-    transform: scaleY(0.15);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cat-svg,
-  .cat-tail,
-  .cat-eyes {
-    animation: none;
-  }
-}
 
 /* =========================================
    Request Input Form & File Uploads
@@ -2089,11 +2026,6 @@ a {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-  }
-
-  .cat-mascot {
-    align-self: flex-end;
-    margin-top: -12px;
   }
 
   .how-steps-grid,

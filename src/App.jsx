@@ -4,7 +4,6 @@ import Header from './components/Header.jsx'
 import RequestInput from './components/RequestInput.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
 import IllustrativeExample from './components/IllustrativeExample.jsx'
-import CatMascot from './components/CatMascot.jsx'
 import AnalysisWorkspace from './components/AnalysisWorkspace.jsx'
 import HistoryView from './components/HistoryView.jsx'
 import {
@@ -101,6 +100,7 @@ function App() {
 
   async function handleAnalyzeSubmit(event) {
     event.preventDefault()
+    if (isAnalyzing) return
     setErrorMessage(null)
 
     if (!requestText.trim() && attachments.length === 0) {
@@ -165,6 +165,7 @@ function App() {
   }
 
   async function handleReanalyze(project) {
+    if (isAnalyzing) return
     setErrorMessage(null)
     setIsAnalyzing(true)
     try {
@@ -317,7 +318,6 @@ function App() {
                           details, and thoughtful questions to ask clients before starting work.
                         </p>
                       </div>
-                      <CatMascot />
                     </div>
 
                     <RequestInput

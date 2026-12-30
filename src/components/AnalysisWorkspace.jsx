@@ -43,6 +43,8 @@ function renderHighlightedSource(sourceText, quote) {
 function AnalysisWorkspace({
   project,
   isReanalyzing,
+  errorMessage,
+  onDismissError,
   saveStatus,
   onUpdateProject,
   onSaveNow,
@@ -205,7 +207,12 @@ function AnalysisWorkspace({
             type="button"
             className="ws-btn"
             onClick={() => onReanalyze(project)}
-            disabled={isReanalyzing}
+            disabled={isReanalyzing || !(project.originalRequest || '').trim()}
+            title={
+              !(project.originalRequest || '').trim()
+                ? 'Original text is empty (attachment-only requests cannot be reanalysed from local history).'
+                : 'Run a fresh analysis and save it as a new version'
+            }
           >
             {isReanalyzing ? 'Reanalysing…' : 'Reanalyse'}
           </button>
@@ -271,6 +278,21 @@ function AnalysisWorkspace({
       </div>
 
       {/* Mobile split toggle */}
+      {errorMessage && (
+        <div className="workspace-error-banner" role="alert">
+          <span>{errorMessage}</span>
+          {onDismissError && (
+            <button
+              type="button"
+              className="btn-inline-muted"
+              onClick={onDismissError}
+            >
+              Dismiss
+            </button>
+          )}
+        </div>
+      )}
+
       <div className="mobile-pane-tabs" role="tablist" aria-label="Workspace view">
         <button
           type="button"

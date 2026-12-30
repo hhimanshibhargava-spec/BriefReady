@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import RequestInput from './components/RequestInput.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
 import IllustrativeExample from './components/IllustrativeExample.jsx'
+import { HeroDoodles } from './components/FreelanceDoodles.jsx'
 import AnalysisWorkspace from './components/AnalysisWorkspace.jsx'
 import HistoryView from './components/HistoryView.jsx'
 import {
@@ -272,8 +273,11 @@ function App() {
       <div className="app-main-area" id="top">
         {view === 'workspace' && activeProject ? (
           <AnalysisWorkspace
+            key={activeProject.id}
             project={activeProject}
             isReanalyzing={isAnalyzing}
+            errorMessage={errorMessage}
+            onDismissError={() => setErrorMessage(null)}
             saveStatus={saveStatus}
             onUpdateProject={handleUpdateProject}
             onSaveNow={(proj) => persistProject(proj, 'Saved manually')}
@@ -305,6 +309,7 @@ function App() {
 
             <main className="main-content">
               <section className="hero-section" aria-labelledby="hero-heading">
+                <HeroDoodles />
                 <div className="container">
                   <div className="hero-inner">
                     <div className="hero-heading-row">

@@ -1,3 +1,5 @@
+import { HowItWorksDoodles } from './FreelanceDoodles.jsx'
+
 const STEPS = [
   {
     number: '01',
@@ -59,15 +61,18 @@ function HowItWorks() {
   return (
     <section id="how-it-works" className="how-section" aria-labelledby="how-heading">
       <div className="container">
-        <div className="section-intro">
-          <span className="section-eyebrow">Nine-stage workflow</span>
-          <h2 id="how-heading" className="section-heading">
-            How it works
-          </h2>
-          <p className="section-subtext">
-            BriefReady doesn&apos;t guess what the client wants. It identifies what the client
-            actually said, what remains unclear, and what must be confirmed before work begins.
-          </p>
+        <div className="how-intro-row">
+          <div className="section-intro">
+            <span className="section-eyebrow">Nine-stage workflow</span>
+            <h2 id="how-heading" className="section-heading">
+              How it works
+            </h2>
+            <p className="section-subtext">
+              BriefReady doesn&apos;t guess what the client wants. It identifies what the client
+              actually said, what remains unclear, and what must be confirmed before work begins.
+            </p>
+          </div>
+          <HowItWorksDoodles />
         </div>
 
         <div className="how-steps-grid">

@@ -590,8 +590,15 @@ a {
 }
 
 .hero-section {
+  position: relative;
+  overflow-x: clip;
   padding-top: 40px;
   padding-bottom: 56px;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-inner {
@@ -1297,6 +1304,100 @@ a {
 .ws-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Hand-drawn freelance activity doodles (muted terracotta/brown aesthetic) */
+.doodle-layer {
+  pointer-events: none;
+  user-select: none;
+}
+
+.doodle {
+  display: block;
+  opacity: 0.52;
+}
+
+.hero-doodles .doodle {
+  position: absolute;
+  z-index: 0;
+}
+
+.doodle-dev {
+  top: 52px;
+  left: max(18px, calc(50% - 548px));
+  transform: rotate(-5deg);
+}
+
+.doodle-designer {
+  top: 32px;
+  right: max(18px, calc(50% - 548px));
+  transform: rotate(5deg);
+}
+
+.doodle-notes {
+  bottom: 96px;
+  left: max(20px, calc(50% - 540px));
+  transform: rotate(4deg);
+}
+
+.doodle-sketch {
+  bottom: 84px;
+  right: max(18px, calc(50% - 548px));
+  transform: rotate(-4deg);
+}
+
+.how-intro-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.how-doodles {
+  display: flex;
+  align-items: center;
+  padding-bottom: 28px;
+  flex-shrink: 0;
+}
+
+.doodle-photo {
+  transform: rotate(-3deg);
+}
+
+@media (max-width: 1180px) {
+  .hero-doodles .doodle {
+    transform: scale(0.84);
+    opacity: 0.4;
+  }
+
+  .doodle-dev,
+  .doodle-notes {
+    left: 12px;
+  }
+
+  .doodle-designer,
+  .doodle-sketch {
+    right: 12px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .hero-doodles,
+  .how-doodles {
+    display: none;
+  }
+}
+
+.workspace-error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 24px;
+  background-color: var(--color-clay-soft);
+  border-bottom: 1px solid rgba(201, 121, 91, 0.35);
+  color: #7c3d27;
+  font-size: 0.87rem;
 }
 
 .workspace-subbar {
